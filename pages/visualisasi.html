@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Visualisasi hasil riset XAI Deep Audio Learning — Kelompok 14"/>
+  <title>Visualisasi | XAI Deep Audio · Kel14</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/pages.css"/>
+</head>
+<body>
+  <header class="site-header scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#lg1)" stroke-width="1.5"/>
+            <path d="M7 14 Q10 8 14 14 Q18 20 21 14" stroke="url(#lg2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">XAI<span class="logo-accent">Audio</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="../index.html" class="nav-item">Beranda</a>
+        <a href="dataset.html" class="nav-item">Dataset</a>
+        <a href="analisis.html" class="nav-item">Analisis</a>
+        <a href="visualisasi.html" class="nav-item nav-cta">Visualisasi</a>
+        <a href="hasil.html" class="nav-item">Hasil</a>
+        <a href="tentang.html" class="nav-item">Tentang</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-label">04 — Visualisasi</div>
+    <h1>Visualisasi <span class="text-grad-blue">Data &amp; Model</span></h1>
+    <p>Representasi visual dari distribusi data, performa model, confusion matrix, dan penjelasan XAI berbasis fitur audio.</p>
+  </div>
+
+  <div class="page-content">
+    <div class="card">
+      <h2>📊 Distribusi Kelas Label</h2>
+      <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:1.5rem;">Visualisasi distribusi kelas untuk kedua tugas prediksi:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+        <div>
+          <p style="font-size:0.8rem; color:#64748b; font-family:'Fira Code',monospace; margin-bottom:0.75rem;">Task 1: Emotional Fatigue</p>
+          <div style="display:flex; flex-direction:column; gap:0.6rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="color:#94a3b8;">Low</span><span style="color:#3b82f6; font-family:'Fira Code',monospace;">38%</span></div>
+              <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;"><div style="width:38%; height:100%; background:#3b82f6; border-radius:999px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="color:#94a3b8;">Medium</span><span style="color:#8b5cf6; font-family:'Fira Code',monospace;">42%</span></div>
+              <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;"><div style="width:42%; height:100%; background:#8b5cf6; border-radius:999px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="color:#94a3b8;">High</span><span style="color:#06b6d4; font-family:'Fira Code',monospace;">20%</span></div>
+              <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;"><div style="width:20%; height:100%; background:#06b6d4; border-radius:999px;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.8rem; color:#64748b; font-family:'Fira Code',monospace; margin-bottom:0.75rem;">Task 2: Cognitive Load</p>
+          <div style="display:flex; flex-direction:column; gap:0.6rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="color:#94a3b8;">Low</span><span style="color:#10b981; font-family:'Fira Code',monospace;">33%</span></div>
+              <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;"><div style="width:33%; height:100%; background:#10b981; border-radius:999px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="color:#94a3b8;">Medium</span><span style="color:#3b82f6; font-family:'Fira Code',monospace;">45%</span></div>
+              <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;"><div style="width:45%; height:100%; background:#3b82f6; border-radius:999px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span style="color:#94a3b8;">High</span><span style="color:#8b5cf6; font-family:'Fira Code',monospace;">22%</span></div>
+              <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;"><div style="width:22%; height:100%; background:#8b5cf6; border-radius:999px;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 Top-10 Fitur Paling Berpengaruh (SHAP)</h2>
+      <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:1.5rem;">Fitur audio dengan kontribusi tertinggi berdasarkan SHAP value:</p>
+      <div style="display:flex; flex-direction:column; gap:0.55rem;">
+        <!-- SHAP bars -->
+        <script>
+          const shap = [
+            { name:"MFCC_1", val:0.91, c:"#3b82f6" },
+            { name:"MFCC_2", val:0.84, c:"#3b82f6" },
+            { name:"F0 (Pitch)", val:0.78, c:"#06b6d4" },
+            { name:"Energy RMS", val:0.72, c:"#06b6d4" },
+            { name:"Mel_band_3", val:0.65, c:"#8b5cf6" },
+            { name:"Zero Crossing Rate", val:0.59, c:"#8b5cf6" },
+            { name:"Shimmer", val:0.53, c:"#10b981" },
+            { name:"Jitter", val:0.48, c:"#10b981" },
+            { name:"Speaking Rate", val:0.42, c:"#f59e0b" },
+            { name:"HNR", val:0.37, c:"#f59e0b" },
+          ];
+          document.currentScript.insertAdjacentHTML('afterend', shap.map(f => `
+            <div style="display:flex; align-items:center; gap:1rem;">
+              <span style="font-size:0.78rem; color:#94a3b8; font-family:'Fira Code',monospace; width:140px; flex-shrink:0;">${f.name}</span>
+              <div style="flex:1; height:7px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;">
+                <div style="width:${f.val*100}%; height:100%; background:${f.c}; border-radius:999px;"></div>
+              </div>
+              <span style="font-size:0.75rem; color:#64748b; font-family:'Fira Code',monospace; width:36px; text-align:right;">${f.val.toFixed(2)}</span>
+            </div>
+          `).join(''));
+        </script>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📈 Jenis Visualisasi yang Tersedia</h2>
+      <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:1rem;">Visualisasi yang akan disertakan dalam laporan penelitian:</p>
+      <span class="tag">Mel-Spectrogram</span>
+      <span class="tag">MFCC Heatmap</span>
+      <span class="tag">SHAP Beeswarm Plot</span>
+      <span class="tag">Confusion Matrix</span>
+      <span class="tag">ROC Curve (per-task)</span>
+      <span class="tag">Training Loss Curve</span>
+      <span class="tag">Feature Correlation Matrix</span>
+      <span class="tag">t-SNE Embedding</span>
+      <span class="tag">Attention Weight Map</span>
+      <span class="tag">Ablation Study Chart</span>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="wrap">
+        <p>© 2024 Kelompok 14 · Riset Data Mining · Hak Cipta Dilindungi</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

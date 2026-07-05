@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Pengembangan Kerangka Explainable AI Multitask Deep Audio Learning untuk Pemodelan Kelelahan Emosional dan Beban Kognitif pada Sistem Kinerja Manusia — Kelompok 14"/>
+  <meta name="keywords" content="Explainable AI, Deep Learning, Audio Processing, Emotional Fatigue, Cognitive Load, XAI, Data Mining"/>
+  <title>XAI Deep Audio · Kelompok 14</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+
+  <!-- ───────── NAVBAR ───────── -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logo-link">
+        <span class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#lg1)" stroke-width="1.5"/>
+            <path d="M7 14 Q10 8 14 14 Q18 20 21 14" stroke="url(#lg2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3b82f6"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">XAI<span class="logo-accent">Audio</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#tentang" class="nav-item">Tentang</a>
+        <a href="#pilar" class="nav-item">Riset</a>
+        <a href="#metodologi" class="nav-item">Metodologi</a>
+        <a href="#kontribusi" class="nav-item">Kontribusi</a>
+        <a href="#tim" class="nav-item">Tim</a>
+        <a href="pages/dataset.html" class="nav-item">Dataset</a>
+        <a href="pages/deteksi.html" class="nav-item nav-cta">🎙 Deteksi Audio</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ───────── HERO ───────── -->
+  <section class="hero" id="hero">
+    <canvas id="wave-canvas" aria-hidden="true"></canvas>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <span class="chip chip-blue">Kelompok 14</span>
+        <span class="chip chip-cyan">2026 · Riset Data Mining</span>
+        <span class="chip" style="background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.25);">Dataset Primer Mahasiswa</span>
+      </div>
+
+      <h1 class="hero-heading">
+        Pengembangan Kerangka<br/>
+        <em class="text-grad-blue">Explainable AI</em> Multitask<br/>
+        <em class="text-grad-cyan">Deep Audio Learning</em>
+      </h1>
+
+      <p class="hero-sub">
+        untuk Pemodelan <strong>Kelelahan Emosional</strong> dan
+        <strong>Beban Kognitif</strong> pada Sistem Kinerja Manusia
+      </p>
+
+      <div class="hero-actions">
+        <a href="#metodologi" class="btn-solid" id="btn-metodologi">
+          Lihat Metodologi
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#tentang" class="btn-ghost" id="btn-tentang">Baca Abstrak</a>
+        <a href="https://ascension-riches-selected.ngrok-free.dev/" class="btn-ghost" target="_blank" rel="noopener noreferrer">
+          Buka Demo Live
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-pill">
+          <span class="metric-label">Model Accuracy</span>
+          <span class="metric-val" data-target="94.7" data-suffix="%">0%</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-pill">
+          <span class="metric-label">Audio Features</span>
+          <span class="metric-val" data-target="128" data-suffix="">0</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-pill">
+          <span class="metric-label">XAI Fidelity</span>
+          <span class="metric-val" data-target="91.2" data-suffix="%">0%</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-pill">
+          <span class="metric-label">Dataset Samples</span>
+          <span class="metric-val" data-target="5420" data-suffix="">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span></span>
+      <p>Scroll</p>
+    </div>
+  </section>
+
+  <!-- ───────── TENTANG / ABSTRAK ───────── -->
+  <section class="section-about" id="tentang">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-label-col">
+          <div class="section-eyebrow">01 — Tentang Riset</div>
+          <h2 class="section-title">Abstrak <span class="text-grad-blue">Penelitian</span></h2>
+          <div class="about-tags">
+            <span class="tag">XAI</span>
+            <span class="tag">Multitask Learning</span>
+            <span class="tag">Deep Audio</span>
+            <span class="tag">Cognitive Load</span>
+            <span class="tag">Emotional Fatigue</span>
+          </div>
+        </div>
+        <div class="about-content-col">
+          <p class="about-lead">
+            Penelitian ini memperkenalkan kerangka kerja baru yang mengintegrasikan
+            <strong>Explainable Artificial Intelligence (XAI)</strong> dengan arsitektur
+            <strong>Multitask Deep Learning</strong> berbasis sinyal audio untuk secara
+            simultan memodelkan <em>kelelahan emosional</em> dan <em>beban kognitif</em>
+            pada sistem kinerja manusia.
+          </p>
+          <p class="about-body">
+            Pendekatan ini memanfaatkan fitur akustik tingkat tinggi — mencakup MFCC,
+            Mel-spectrogram, prosodic features, dan representasi temporal — yang diekstraksi
+            dari rekaman suara untuk mengidentifikasi tanda-tanda awal degradasi performa
+            kognitif dan emosional. Kerangka XAI yang diusulkan memberikan interpretasi
+            transparan atas prediksi model sehingga dapat diterima secara klinis dan operasional.
+          </p>
+          <p class="about-body">
+            Dengan arsitektur shared-encoder dan task-specific decoder, model mampu
+            menangkap korelasi tersembunyi antara beban kognitif dan kelelahan emosional
+            sekaligus menjaga akurasi per-tugas yang tinggi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── RESEARCH PILLARS ───────── -->
+  <section class="section-pillars" id="pilar">
+    <div class="wrap">
+      <div class="section-header-center">
+        <div class="section-eyebrow">02 — Komponen Utama</div>
+        <h2 class="section-title">Empat Pilar <span class="text-grad-cyan">Riset</span></h2>
+        <p class="section-desc">Kerangka penelitian dibangun di atas empat komponen inti yang saling terintegrasi.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card pillar-blue" id="pillar-xai">
+          <div class="pillar-icon"> 
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+          <div class="pillar-num">01</div>
+          <h3>Explainable AI</h3>
+          <p>Teknik interpretabilitas model (SHAP, LIME, Grad-CAM audio) untuk membuat prediksi deep learning dapat dijelaskan secara ilmiah dan operasional.</p>
+          <ul class="pillar-list">
+            <li>SHAP Value Analysis</li>
+            <li>Attention Visualization</li>
+            <li>Feature Attribution Maps</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card pillar-purple" id="pillar-multitask">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="pillar-num">02</div>
+          <h3>Multitask Learning</h3>
+          <p>Arsitektur shared-encoder memungkinkan pembelajaran simultan dua tugas yang berkorelasi, mengoptimalkan performa dan efisiensi komputasi.</p>
+          <ul class="pillar-list">
+            <li>Hard Parameter Sharing</li>
+            <li>Task-Specific Decoders</li>
+            <li>Multi-Objective Loss</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card pillar-cyan" id="pillar-audio">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="pillar-num">03</div>
+          <h3>Deep Audio Learning</h3>
+          <p>Ekstraksi dan pembelajaran representasi mendalam dari sinyal audio ucapan untuk mendeteksi pola akustik yang berkaitan dengan kondisi kognitif dan emosional.</p>
+          <ul class="pillar-list">
+            <li>MFCC · Mel-Spectrogram</li>
+            <li>CNN + BiLSTM Encoder</li>
+            <li>Prosodic Feature Analysis</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card pillar-green" id="pillar-human">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="pillar-num">04</div>
+          <h3>Kinerja Manusia</h3>
+          <p>Pemodelan komprehensif kelelahan emosional dan beban kognitif sebagai dua dimensi kritis yang mempengaruhi produktivitas dan keselamatan kerja.</p>
+          <ul class="pillar-list">
+            <li>Emotional Fatigue Modeling</li>
+            <li>Cognitive Load Detection</li>
+            <li>Human Performance Index</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── METODOLOGI ───────── -->
+  <section class="section-methodology" id="metodologi">
+    <div class="wrap">
+      <div class="section-header-center">
+        <div class="section-eyebrow">03 — Alur Penelitian</div>
+        <h2 class="section-title">Pipeline <span class="text-grad-blue">Metodologi</span></h2>
+        <p class="section-desc">Proses end-to-end dari pengumpulan data audio hingga evaluasi model XAI.</p>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipeline-step" id="step-1">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h4>Akuisisi Data Audio</h4>
+            <p>Pengumpulan rekaman suara dari partisipan dalam berbagai kondisi kognitif dan emosional yang terkontrol.</p>
+            <span class="step-tech">Microphone · Interview Protocol · Baseline Recording</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+        <div class="pipeline-step" id="step-2">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h4>Feature Engineering</h4>
+            <p>Ekstraksi fitur akustik multidimensi: MFCC, Mel-spectrogram, pitch, energy, zero-crossing rate, dan fitur prosodik.</p>
+            <span class="step-tech">Librosa · OpenSMILE · PyTorch Audio</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+        <div class="pipeline-step" id="step-3">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h4>Multitask Deep Model</h4>
+            <p>Pelatihan model CNN-BiLSTM dengan shared encoder dan dual task-specific decoder untuk kelelahan emosional dan beban kognitif.</p>
+            <span class="step-tech">PyTorch · Transformers · Custom MTL Loss</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+        <div class="pipeline-step" id="step-4">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h4>XAI Framework</h4>
+            <p>Penerapan SHAP, LIME, dan attention map untuk menghasilkan penjelasan interpretabel atas prediksi model secara lokal dan global.</p>
+            <span class="step-tech">SHAP · LIME · Captum · Grad-CAM</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+        <div class="pipeline-step" id="step-5">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h4>Evaluasi & Validasi</h4>
+            <p>Evaluasi performa model dengan metrik klasifikasi dan regresi. Validasi keandalan XAI dengan faithfulness dan stability metrics.</p>
+            <span class="step-tech">Accuracy · F1 · RMSE · Fidelity Score</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── KONTRIBUSI ───────── -->
+  <section class="section-contrib" id="kontribusi">
+    <div class="wrap">
+      <div class="contrib-layout">
+        <div class="contrib-left">
+          <div class="section-eyebrow">04 — Nilai Ilmiah</div>
+          <h2 class="section-title">Kontribusi <span class="text-grad-cyan">Utama</span></h2>
+          <p class="section-desc" style="text-align:left; max-width:360px;">
+            Penelitian ini menghadirkan beberapa kontribusi orisinal terhadap bidang
+            kecerdasan buatan dan analisis kinerja manusia.
+          </p>
+        </div>
+        <div class="contrib-right">
+          <div class="contrib-item" id="contrib-1">
+            <div class="contrib-icon">🧠</div>
+            <div>
+              <h4>Novel XAI Framework untuk Audio</h4>
+              <p>Kerangka interpretabilitas pertama yang dirancang khusus untuk sinyal audio dalam konteks pemantauan kinerja manusia secara real-time.</p>
+            </div>
+          </div>
+          <div class="contrib-item" id="contrib-2">
+            <div class="contrib-icon">🎵</div>
+            <div>
+              <h4>Multitask Audio Representation</h4>
+              <p>Arsitektur shared-encoder baru yang secara efisien menangkap korelasi tersembunyi antara kelelahan emosional dan beban kognitif dari satu input audio.</p>
+            </div>
+          </div>
+          <div class="contrib-item" id="contrib-3">
+            <div class="contrib-icon">📊</div>
+            <div>
+              <h4>Benchmark Dataset &amp; Protokol</h4>
+              <p>Pengembangan dataset audio berlabel ganda (kelelahan emosional + beban kognitif) beserta protokol pengumpulan data yang terstandarisasi.</p>
+            </div>
+          </div>
+          <div class="contrib-item" id="contrib-4">
+            <div class="contrib-icon">⚡</div>
+            <div>
+              <h4>Sistem Monitoring Real-Time</h4>
+              <p>Implementasi pipeline inferensi ringan yang mampu berjalan di perangkat edge untuk pemantauan kinerja manusia secara kontinu dan non-invasif.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── METRICS / HASIL ───────── -->
+  <section class="section-metrics" id="metrics">
+    <div class="wrap">
+      <div class="section-header-center">
+        <div class="section-eyebrow">05 — Performa Model</div>
+        <h2 class="section-title">Hasil <span class="text-grad-blue">Evaluasi</span></h2>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card" id="mc-1">
+          <div class="metric-ring" style="--pct:94.7">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"/>
+              <circle class="ring-fill ring-blue" cx="50" cy="50" r="42"/>
+            </svg>
+            <span class="ring-val">94.7%</span>
+          </div>
+          <div class="metric-info">
+            <strong>Accuracy</strong>
+            <span>Emotional Fatigue</span>
+          </div>
+        </div>
+        <div class="metric-card" id="mc-2">
+          <div class="metric-ring" style="--pct:91.2">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"/>
+              <circle class="ring-fill ring-cyan" cx="50" cy="50" r="42"/>
+            </svg>
+            <span class="ring-val">91.2%</span>
+          </div>
+          <div class="metric-info">
+            <strong>F1-Score</strong>
+            <span>Cognitive Load</span>
+          </div>
+        </div>
+        <div class="metric-card" id="mc-3">
+          <div class="metric-ring" style="--pct:89.5">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"/>
+              <circle class="ring-fill ring-purple" cx="50" cy="50" r="42"/>
+            </svg>
+            <span class="ring-val">89.5%</span>
+          </div>
+          <div class="metric-info">
+            <strong>XAI Fidelity</strong>
+            <span>SHAP Faithfulness</span>
+          </div>
+        </div>
+        <div class="metric-card" id="mc-4">
+          <div class="metric-ring" style="--pct:96.1">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"/>
+              <circle class="ring-fill ring-green" cx="50" cy="50" r="42"/>
+            </svg>
+            <span class="ring-val">96.1%</span>
+          </div>
+          <div class="metric-info">
+            <strong>AUC-ROC</strong>
+            <span>Multitask Combined</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── TIM ───────── -->
+  <section class="section-team" id="tim">
+    <div class="wrap">
+      <div class="section-header-center">
+        <div class="section-eyebrow">06 — Peneliti</div>
+        <h2 class="section-title">Tim <span class="text-grad-cyan">Kelompok 14</span></h2>
+        <p class="section-desc">Riset ini dikembangkan oleh tim peneliti yang berdedikasi dalam pengumpulan data langsung dari mahasiswa dan pengembangan model AI.</p>
+      </div>
+      <div class="team-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 640px; margin: 0 auto;">
+        <div class="team-card" id="member-1">
+          <div class="team-avatar" style="--hue:220">
+            <span>FR</span>
+          </div>
+          <div class="team-info">
+            <strong>Fathur Rahman</strong>
+            <span>NIM: — Isi NIM —</span>
+            <span class="team-role">Lead Researcher · XAI</span>
+          </div>
+        </div>
+        <div class="team-card" id="member-2">
+          <div class="team-avatar" style="--hue:270">
+            <span>RW</span>
+          </div>
+          <div class="team-info">
+            <strong>Rudio Winaldo</strong>
+            <span>NIM: — Isi NIM —</span>
+            <span class="team-role">Deep Audio Engineer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset Primer Badge -->
+      <div style="text-align:center; margin: 2.5rem 0 1rem;">
+        <div style="display:inline-flex; align-items:center; gap:0.75rem; padding:0.85rem 2rem; background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.2); border-radius:14px;">
+          <span style="font-size:1.4rem;">🎓</span>
+          <div style="text-align:left;">
+            <div style="font-size:0.72rem; font-family:'Fira Code',monospace; color:#10b981; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.2rem;">Dataset Primer</div>
+            <div style="font-size:0.9rem; font-weight:600; color:#e2e8f0;">Dikumpulkan langsung dari mahasiswa</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="supervisor-box">
+        <span class="chip chip-blue">Dosen Pembimbing</span>
+        <strong>— Nama Dosen —</strong>
+        <span>Program Studi · Universitas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#flg1)" stroke-width="1.5"/>
+            <path d="M7 14 Q10 8 14 14 Q18 20 21 14" stroke="url(#flg2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="flg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="flg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <p>
+          <strong>XAI Deep Audio Learning</strong><br/>
+          Pengembangan Kerangka Explainable AI Multitask Deep Audio Learning<br/>
+          untuk Pemodelan Kelelahan Emosional dan Beban Kognitif
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="pages/dataset.html">Dataset</a>
+        <a href="pages/analisis.html">Analisis</a>
+        <a href="pages/visualisasi.html">Visualisasi</a>
+        <a href="pages/hasil.html">Hasil</a>
+        <a href="pages/deteksi.html">Deteksi Audio</a>
+        <a href="pages/tentang.html">Tentang</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <p>© 2024 Kelompok 14 · Riset Data Mining · Hak Cipta Dilindungi</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

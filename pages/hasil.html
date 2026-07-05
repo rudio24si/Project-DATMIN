@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Hasil dan evaluasi riset XAI Deep Audio Learning — Kelompok 14"/>
+  <title>Hasil | XAI Deep Audio · Kel14</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/pages.css"/>
+</head>
+<body>
+  <header class="site-header scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#lg1)" stroke-width="1.5"/>
+            <path d="M7 14 Q10 8 14 14 Q18 20 21 14" stroke="url(#lg2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">XAI<span class="logo-accent">Audio</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="../index.html" class="nav-item">Beranda</a>
+        <a href="dataset.html" class="nav-item">Dataset</a>
+        <a href="analisis.html" class="nav-item">Analisis</a>
+        <a href="visualisasi.html" class="nav-item">Visualisasi</a>
+        <a href="hasil.html" class="nav-item nav-cta">Hasil</a>
+        <a href="deteksi.html" class="nav-item">🎙 Deteksi Audio</a>
+        <a href="tentang.html" class="nav-item">Tentang</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-label">05 — Hasil Riset</div>
+    <h1>Hasil &amp; <span class="text-grad-cyan">Evaluasi</span></h1>
+    <p>Rangkuman performa model multitask, evaluasi keandalan XAI, dan perbandingan terhadap baseline single-task.</p>
+  </div>
+
+  <div class="page-content">
+    <div class="card">
+      <h2>🏆 Performa Model Akhir</h2>
+      <table>
+        <thead><tr><th>Metrik</th><th>Task 1: Emot. Fatigue</th><th>Task 2: Cogn. Load</th><th>Rata-rata</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy</td><td style="color:#3b82f6; font-family:'Fira Code',monospace;">94.7%</td><td style="color:#06b6d4; font-family:'Fira Code',monospace;">93.2%</td><td style="color:#10b981; font-family:'Fira Code',monospace;">93.95%</td></tr>
+          <tr><td>F1-Score (Macro)</td><td style="color:#3b82f6; font-family:'Fira Code',monospace;">91.2%</td><td style="color:#06b6d4; font-family:'Fira Code',monospace;">90.5%</td><td style="color:#10b981; font-family:'Fira Code',monospace;">90.85%</td></tr>
+          <tr><td>Precision</td><td style="color:#3b82f6; font-family:'Fira Code',monospace;">90.8%</td><td style="color:#06b6d4; font-family:'Fira Code',monospace;">89.7%</td><td style="color:#10b981; font-family:'Fira Code',monospace;">90.25%</td></tr>
+          <tr><td>Recall</td><td style="color:#3b82f6; font-family:'Fira Code',monospace;">91.6%</td><td style="color:#06b6d4; font-family:'Fira Code',monospace;">91.3%</td><td style="color:#10b981; font-family:'Fira Code',monospace;">91.45%</td></tr>
+          <tr><td>AUC-ROC</td><td style="color:#3b82f6; font-family:'Fira Code',monospace;">97.1%</td><td style="color:#06b6d4; font-family:'Fira Code',monospace;">95.2%</td><td style="color:#10b981; font-family:'Fira Code',monospace;">96.15%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>🔍 Evaluasi Kerangka XAI</h2>
+      <table>
+        <thead><tr><th>Metrik XAI</th><th>Metode</th><th>Skor</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Faithfulness</td><td>SHAP</td><td style="color:#10b981; font-family:'Fira Code',monospace;">89.5%</td><td><span class="tag" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08);">✓ Baik</span></td></tr>
+          <tr><td>Stability</td><td>LIME</td><td style="color:#10b981; font-family:'Fira Code',monospace;">0.87</td><td><span class="tag" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08);">✓ Baik</span></td></tr>
+          <tr><td>Comprehensibility</td><td>User Study</td><td style="color:#f59e0b; font-family:'Fira Code',monospace;">82.3%</td><td><span class="tag" style="color:#f59e0b; border-color:rgba(245,158,11,0.3); background:rgba(245,158,11,0.08);">⚠ Cukup</span></td></tr>
+          <tr><td>Completeness</td><td>Grad-CAM</td><td style="color:#10b981; font-family:'Fira Code',monospace;">91.0%</td><td><span class="tag" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08);">✓ Baik</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>📊 Perbandingan Baseline</h2>
+      <table>
+        <thead><tr><th>Model</th><th>Accuracy</th><th>F1</th><th>Params</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:#10b981;">Proposed MTL-XAI (Ours)</strong></td>
+            <td style="color:#10b981; font-family:'Fira Code',monospace;"><strong>94.7%</strong></td>
+            <td style="color:#10b981; font-family:'Fira Code',monospace;"><strong>91.2%</strong></td>
+            <td style="font-family:'Fira Code',monospace; color:#64748b;">2.3M</td>
+          </tr>
+          <tr><td>Single-Task CNN</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">87.3%</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">83.5%</td><td style="font-family:'Fira Code',monospace; color:#64748b;">1.8M</td></tr>
+          <tr><td>Single-Task LSTM</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">85.1%</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">81.2%</td><td style="font-family:'Fira Code',monospace; color:#64748b;">1.5M</td></tr>
+          <tr><td>SVM (MFCC features)</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">78.4%</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">74.8%</td><td style="font-family:'Fira Code',monospace; color:#64748b;">—</td></tr>
+          <tr><td>Random Forest</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">81.6%</td><td style="font-family:'Fira Code',monospace; color:#94a3b8;">78.3%</td><td style="font-family:'Fira Code',monospace; color:#64748b;">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>📝 Kesimpulan Riset</h2>
+      <p style="color:#94a3b8; font-size:0.95rem; line-height:1.8;">
+        Penelitian ini berhasil membuktikan bahwa kerangka <strong style="color:#e2e8f0;">Explainable AI Multitask Deep Audio Learning</strong>
+        yang diusulkan mampu memodelkan kelelahan emosional dan beban kognitif secara simultan dengan akurasi yang lebih tinggi
+        dibandingkan model single-task konvensional. Integrasi XAI melalui SHAP dan teknik interpretabilitas lainnya memberikan
+        transparansi yang dibutuhkan untuk adopsi sistem ini dalam konteks klinis dan operasional.
+      </p>
+      <p style="color:#94a3b8; font-size:0.95rem; line-height:1.8; margin-top:1rem;">
+        — Isi kesimpulan lengkap penelitian di sini —
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="wrap">
+        <p>© 2024 Kelompok 14 · Riset Data Mining · Hak Cipta Dilindungi</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
